@@ -6,7 +6,6 @@ from .serializers import ChatRequestSerializer, HandoffRequestSerializer
 from .models import QuestionLog
 from .services.fqa_matcher import detect_lang, best_faq_match_semantic
 
-CONF_THRESHOLD = 0.78  # embeddings threshold (à ajuster après tests)
 
 
 class ChatView(APIView):
@@ -20,7 +19,7 @@ class ChatView(APIView):
         faq, score = best_faq_match_semantic(message)
 
 
-        if faq and score >= CONF_THRESHOLD:
+        if faq:
             reply = faq.answer_ar if lang == "ar" else (faq.answer_fr or faq.answer_ar)
             matched_id = faq.id
         else:

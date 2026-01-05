@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SupNum Chat Widget</title>
+  <link rel="stylesheet" href="widget.css" />
+</head>
+<body>
+
+  <div id="scw-root">
+    <button id="scw-button" aria-label="Open chat">
+      <span class="scw-fab-icon">💬</span>
+    </button>
+
+    <div id="scw-panel" class="hidden" dir="ltr">
+      <div class="scw-header">
+        <div class="scw-brand">
+          <img src="logo.png" class="scw-logo" alt="SupNum" />
+          <div class="scw-title-wrap">
+            <div class="scw-title">SupNum Bot</div>
+            <div class="scw-subtitle" id="scw-status">En ligne</div>
+          </div>
+        </div>
+
+        <div class="scw-actions">
+          <select id="scw-lang" aria-label="Language">
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+          <button id="scw-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="scw-messages" class="scw-messages"></div>
+
+      <div class="scw-input-area">
+        <input id="scw-input" autocomplete="off" placeholder="Écrivez votre question..." />
+        <button id="scw-send">Envoyer</button>
+      </div>
+
+      <div class="scw-footer">
+        <button id="scw-handoff" class="scw-handoff">Parler à un agent</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="widget.js"></script>
+</body>
+</html>
+
