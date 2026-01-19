@@ -1,7 +1,6 @@
 from rest_framework import serializers
 from .models import FQA, QuestionLog, HandoffRequest
 
-
 class ChatRequestSerializer(serializers.ModelSerializer):
     message = serializers.CharField()
     lang = serializers.CharField(required=False, allow_blank=True, allow_null=True)
